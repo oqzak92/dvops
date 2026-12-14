@@ -1,15 +1,6 @@
-FROM node:26-alpine3.24
-
+FROM node:25.6.1-alpine3.23
 WORKDIR /app
-
-COPY package.json yarn.lock ./
-RUN npm install -g yarn
-RUN apk add --no-cache python3 make gcc g++
-RUN yarn
-
-COPY tsconfig.json ./
-COPY src ./src
-
-EXPOSE 3000
-
+RUN apk add --no-cache python3 make g++
+COPY . .
+RUN yarn install
 CMD ["yarn", "dev"]
