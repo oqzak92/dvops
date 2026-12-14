@@ -1,0 +1,28 @@
+services:
+
+  api:
+    image: ghcr.io/oqzak92/dvops:latest
+    ports:
+      - 3000:3000
+    networks:
+      - quiz-net
+
+  db:
+    image: postgres:19
+    restart: always
+    shm_size: 128mb
+    environment:
+      POSTGRES_PASSWORD: example
+    networks:
+      - quiz-net
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 8081:8080
+    networks:
+      - quiz-net
+
+networks:
+  quiz-net:

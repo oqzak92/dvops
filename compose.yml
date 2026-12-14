@@ -1,4 +1,12 @@
 services:
+
+  api:
+    build: ./api
+    ports:
+      - 3000:3000
+    networks:
+      - quiz-net
+
   db:
     image: postgres:19
     restart: always
