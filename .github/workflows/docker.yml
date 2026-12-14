@@ -7,5 +7,18 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     steps:
-      - run: echo "Bonjour, ma CI marche"
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+
+      - name: Se connecter au registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: Compiler l'image
+        run: docker build -t ghcr.io/oqzak92/dvops:latest ./api
+
+      - name: Envoyer l'image
+        run: docker push ghcr.io/oqzak92/dvops:latest
