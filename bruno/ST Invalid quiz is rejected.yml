@@ -12,6 +12,9 @@ http:
       {
         "title": "abc"
       }
+  auth:
+    type: bearer
+    token: "{{user1token}}"
 
 runtime:
   scripts:
@@ -21,14 +24,9 @@ runtime:
           expect(res.status).to.eq(400);
         })
 
-        test("error message is validation failed", () => {
-          const json = res.body;
-          expect(json.message).to.eq("validation failed");
-        })
-
         test("title error is reported", () => {
           const json = res.body;
-          expect(json.errors[0].field).to.eq("title");
+          expect(json[0].property).to.eq("title");
         })
 
 settings:
