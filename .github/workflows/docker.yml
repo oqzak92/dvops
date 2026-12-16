@@ -2,7 +2,7 @@ name: Zak CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
 
 jobs:
   build:
@@ -19,7 +19,7 @@ jobs:
 
 
       - name: Compiler l'image
-        run: docker build -t ghcr.io/oqzak92/dvops:latest -t ghcr.io/oqzak92/dvops:${{ github.sha }} ./api
+        run: docker build -t ghcr.io/oqzak92/dvops:${{ github.ref_name == 'main' && 'latest' || 'dev' }} -t ghcr.io/oqzak92/dvops:${{ github.sha }} ./api
 
       - name: Envoyer l'image
         run: docker push --all-tags ghcr.io/oqzak92/dvops
