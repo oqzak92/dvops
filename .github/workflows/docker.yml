@@ -17,8 +17,9 @@ jobs:
       - name: Se connecter au registry
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
+
       - name: Compiler l'image
-        run: docker build -t ghcr.io/oqzak92/dvops:latest ./api
+        run: docker build -t ghcr.io/oqzak92/dvops:latest -t ghcr.io/oqzak92/dvops:${{ github.sha }} ./api
 
       - name: Envoyer l'image
-        run: docker push ghcr.io/oqzak92/dvops:latest
+        run: docker push --all-tags ghcr.io/oqzak92/dvops
